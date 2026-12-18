@@ -1,0 +1,88 @@
+Connect tcp:127.0.0.1:5760 source_system=255
+Loaded module lab_log
+Log Directory:
+Telemetry log: mav.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5760
+MAV> AP: Calibrating barometer
+Detected vehicle 1:1 on link 0
+online system 1
+INITIALISING> Mode INITIALISING
+AP: ArduRover V4.7.3 (d9c5097c)
+AP: b1880ef275534127b5a50ddb04833d12
+Received 1240 parameters (ftp)
+Saved 1240 parameters to mav.parm
+AP: Barometer 1 calibration complete
+AP: Barometer 2 calibration complete
+AP: Beginning INS calibration. Do not move vehicle
+AP: INS: alloc 6144 bytes for ISB (free=524288)
+MANUAL> AP: ArduPilot Ready
+AP: RCInput: decoding UDP (Pulses)
+AP: Set HOME to -35.36326 149.1652 at 583.99m
+set flushlogs true
+MANUAL> mode MANUAL
+MANUAL> Got COMMAND_ACK: DO_SET_MODE: ACCEPTED
+rc 1 1500
+MANUAL> rc 3 1500
+MANUAL> AP: Field Elevation Set: 584m
+fence present
+Flight battery 100 percent
+Mode MANUAL
+AP: EKF3 IMU0 initialised
+AP: EKF3 IMU1 initialised
+Received 1253 parameters
+Saved 1240 parameters to mav.parm
+AP: EKF3 IMU0 tilt alignment complete
+AP: EKF3 IMU1 tilt alignment complete
+AP: EKF3 IMU0 MAG0 initial yaw alignment complete
+AP: EKF3 IMU1 MAG0 initial yaw alignment complete
+AP: GPS 1: probing for u-blox at 230400 baud
+AP: GPS 1: detected u-blox
+AP: EKF3 IMU0 origin set
+AP: EKF3 IMU1 origin set
+status SYS_STATUS
+MANUAL> 37: SYS_STATUS {onboard_control_sensors_present : 322034735, onboard_control_sensors_enabled : 304185391, onboard_control_sensors_health : 53575983, load : 0, voltage_battery : 12600, current_battery : 0, battery_remaining : 100, drop_rate_comm : 0, errors_comm : 0, errors_count1 : 0, errors_count2 : 0, errors_count3 : 0, errors_count4 : 0, onboard_control_sensors_present_extended : 0, onboard_control_sensors_enabled_extended : 0, onboard_control_sensors_health_extended : 0}
+status SYS_STATUS
+MANUAL> 41: SYS_STATUS {onboard_control_sensors_present : 322034735, onboard_control_sensors_enabled : 304185391, onboard_control_sensors_health : 53575983, load : 0, voltage_battery : 12600, current_battery : 0, battery_remaining : 100, drop_rate_comm : 0, errors_comm : 0, errors_count1 : 0, errors_count2 : 0, errors_count3 : 0, errors_count4 : 0, onboard_control_sensors_present_extended : 0, onboard_control_sensors_enabled_extended : 0, onboard_control_sensors_health_extended : 0}
+status SYS_STATUS
+MANUAL> 44: SYS_STATUS {onboard_control_sensors_present : 322034735, onboard_control_sensors_enabled : 304185391, onboard_control_sensors_health : 53575983, load : 0, voltage_battery : 12600, current_battery : 0, battery_remaining : 100, drop_rate_comm : 0, errors_comm : 0, errors_count1 : 0, errors_count2 : 0, errors_count3 : 0, errors_count4 : 0, onboard_control_sensors_present_extended : 0, onboard_control_sensors_enabled_extended : 0, onboard_control_sensors_health_extended : 0}
+status SYS_STATUS
+MANUAL> 48: SYS_STATUS {onboard_control_sensors_present : 322034735, onboard_control_sensors_enabled : 304185391, onboard_control_sensors_health : 53575983, load : 0, voltage_battery : 12600, current_battery : 0, battery_remaining : 100, drop_rate_comm : 0, errors_comm : 0, errors_count1 : 0, errors_count2 : 0, errors_count3 : 0, errors_count4 : 0, onboard_control_sensors_present_extended : 0, onboard_control_sensors_enabled_extended : 0, onboard_control_sensors_health_extended : 0}
+status SYS_STATUS
+MANUAL> 51: SYS_STATUS {onboard_control_sensors_present : 322034735, onboard_control_sensors_enabled : 304185391, onboard_control_sensors_health : 322011439, load : 0, voltage_battery : 12600, current_battery : 0, battery_remaining : 100, drop_rate_comm : 0, errors_comm : 0, errors_count1 : 0, errors_count2 : 0, errors_count3 : 0, errors_count4 : 0, onboard_control_sensors_present_extended : 0, onboard_control_sensors_enabled_extended : 0, onboard_control_sensors_health_extended : 0}
+param show ARMING_SKIPCHK
+MANUAL> ARMING_SKIPCHK   0.0
+arm throttle
+MANUAL> Got COMMAND_ACK: COMPONENT_ARM_DISARM: ACCEPTED
+AP: Throttle armed
+ARMED
+Arming checks disabled
+rc 1 1500
+MANUAL> rc 3 1630
+MANUAL> rc 1 1820
+MANUAL> rc 3 1690
+MANUAL> rc 1 1500
+MANUAL> rc 3 1630
+MANUAL> rc 1 1180
+MANUAL> rc 3 1690
+MANUAL> rc 1 1500
+MANUAL> rc 3 1610
+MANUAL> rc 1 1500
+MANUAL> rc 3 1500
+MANUAL> disarm
+MANUAL> Got COMMAND_ACK: COMPONENT_ARM_DISARM: ACCEPTED
+AP: Throttle disarmed
+DISARMED
+Unloading module link
+Unloading module lab_log
+Unloading module log
+Unloading module wp
+Unloading module rally
+Unloading module fence
+Unloading module ftp
+Unloading module param
+Unloading module arm
+Unloading module mode
+Unloading module rc
+Unloading module cmdlong
+Unloading module battery
+Unloading module output
