@@ -14,4 +14,5 @@ cd run/sitl
     --defaults "$root/wildthumper.parm" --wipe >rover.log 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
-"$proxy" --master=tcp:127.0.0.1:5760 --retries=15 --out=127.0.0.1:14550 "$@"
+"$proxy" --master=tcp:127.0.0.1:5760 --retries=15 \
+    --default-modules=log,wp,rally,fence,ftp,param,arm,mode,rc,cmdlong,battery,output --out=127.0.0.1:14550 "$@"

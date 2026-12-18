@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 export LIBGL_ALWAYS_SOFTWARE=1
 mkdir -p run
 date +%s.%N >run/start.log
-ffmpeg -nostdin -loglevel warning -y -f x11grab -video_size 1280x800 -framerate 20 \
+ffmpeg -nostdin -loglevel warning -y -f x11grab -draw_mouse 0 -video_size 1280x800 -framerate 20 \
     -i "$DISPLAY" -c:v libx264 -preset ultrafast -crf 17 -pix_fmt yuv420p run/rviz.mp4 &
 rec=$!
 finish() {

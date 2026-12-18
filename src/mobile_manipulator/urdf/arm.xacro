@@ -50,7 +50,8 @@
     <xacro:axis_joint name="elbow" parent="upper_arm" child="forearm"
       xyz="0 0 0.28" axis="0 1 0" lower="-1.00" upper="0.38" effort="12"/>
     <link name="forearm">
-      <xacro:solid_box m="0.46" x="0.20" y="0.057" z="0.06" xyz="0.128 0 0" color="ivory"/>
+      <xacro:solid_box m="0.46" x="0.175" y="0.057" z="0.06" xyz="0.1405 0 0" color="ivory"/>
+      <xacro:box size="0.022 0.052 0.044" xyz="0.045 0 0" color="graphite"/>
       <xacro:box size="0.095 0.059 0.014" xyz="0.12 0 0" color="orange"/>
       <xacro:drum r="0.041" h="0.025" xyz="0.218 0 0" rpy="0 ${pi/2} 0" color="graphite"/>
     </link>
@@ -74,7 +75,21 @@
     <xacro:axis_joint name="tool_roll" parent="flange" child="tool"
       xyz="0.065 0 0" axis="1 0 0" lower="-3.0" upper="3.0" effort="3"/>
     <link name="tool">
-      <xacro:solid_box m="0.12" x="0.026" y="0.083" z="0.032" xyz="0.013 0 0" color="graphite"/>
+      <xacro:box size="0.026 0.083 0.032" xyz="0.013 0 0" color="graphite"/>
+      <collision>
+        <origin xyz="0.013 0 0"/><geometry><box size="0.026 0.083 0.032"/></geometry>
+      </collision>
+      <!-- The two fingers are fixed to the tool. Shift all three tensors to their common centre. -->
+      <xacro:property name="palm" value="0.08"/>
+      <xacro:property name="fingers" value="0.04"/>
+      <xacro:property name="cx" value="${(palm*0.013+fingers*0.059)/(palm+fingers)}"/>
+      <xacro:property name="xx" value="${palm*(0.026**2/12+(0.013-cx)**2)+fingers*(0.066**2/12+(0.059-cx)**2)}"/>
+      <xacro:property name="yy" value="${palm*0.083**2/12+fingers*(0.013**2/12+0.035**2)}"/>
+      <xacro:property name="zz" value="${(palm*0.032**2+fingers*0.026**2)/12}"/>
+      <inertial>
+        <origin xyz="${cx} 0 0"/><mass value="${palm+fingers}"/>
+        <inertia ixx="${yy+zz}" iyy="${xx+zz}" izz="${xx+yy}" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
       <xacro:box size="0.066 0.013 0.026" xyz="0.059 0.035 0" color="cyan"/>
       <xacro:box size="0.066 0.013 0.026" xyz="0.059 -0.035 0" color="ivory"/>
       <collision>

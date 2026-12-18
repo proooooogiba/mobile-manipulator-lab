@@ -40,7 +40,7 @@ Visualization Manager:
       Show Names: false
       Show Axes: true
       Show Arrows: false
-      Marker Scale: 0.15
+      Marker Scale: 0.25
       Frame Timeout: 2
     - Class: rviz_default_plugins/Odometry
       Name: Odometry
@@ -67,13 +67,13 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/Orbit
       Target Frame: base_footprint
-      Distance: 1.72
+      Distance: 1.96
       Pitch: 0.39
-      Yaw: 5.42
+      Yaw: 4.29
       Focal Point:
         X: 0.05
         Y: 0
-        Z: 0.35
+        Z: 0.465
 Window Geometry:
   Width: 1280
   Height: 800

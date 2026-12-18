@@ -12,3 +12,4 @@ stop_lab() {
 }
 trap stop_lab EXIT
 ros2 run mobile_manipulator arm_demo --sitl "$PWD/sitl-start.sh" --ros-args -p use_sim_time:=true
+python3 tools/check_run.py
