@@ -1,0 +1,83 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /RobotModel1
+        - /TF1
+      Splitter Ratio: 0.5
+    Tree Height: 680
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 28; 39; 53
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.25
+      Plane Cell Count: 80
+      Color: 117; 151; 180
+      Alpha: 0.48
+      Reference Frame: odom
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: false
+      Show Axes: true
+      Show Arrows: false
+      Marker Scale: 0.15
+      Frame Timeout: 2
+    - Class: rviz_default_plugins/Odometry
+      Name: Odometry
+      Enabled: true
+      Topic:
+        Value: /odom
+      Keep: 80
+      Position Tolerance: 0.08
+      Angle Tolerance: 0.15
+      Shape:
+        Value: Arrow
+        Color: 40; 195; 206
+        Alpha: 0.8
+        Shaft Length: 0.045
+        Shaft Radius: 0.008
+        Head Length: 0.025
+        Head Radius: 0.013
+      Covariance:
+        Value: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Target Frame: base_footprint
+      Distance: 1.72
+      Pitch: 0.39
+      Yaw: 5.42
+      Focal Point:
+        X: 0.05
+        Y: 0
+        Z: 0.35
+Window Geometry:
+  Width: 1280
+  Height: 800
+  X: 0
+  Y: 0
+  Hide Left Dock: false
+  Hide Right Dock: true

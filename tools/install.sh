@@ -29,12 +29,12 @@ fi
 sudo apt-get -o Acquire::Retries=4 update
 sudo apt-get --no-remove --no-install-recommends -o Acquire::Retries=4 install -y \
     build-essential cmake git python3-venv python3-colcon-common-extensions python3-pexpect \
-    python3-pytest python3-numpy ros-humble-ros-base ros-humble-xacro ros-humble-rviz2 \
+    python3-pytest python3-numpy ros-humble-ament-cmake-pytest ros-humble-tf2-ros-py ros-humble-ros-base ros-humble-xacro ros-humble-rviz2 \
     ros-humble-robot-state-publisher ros-humble-ros-gzharmonic-bridge ros-humble-ros-gzharmonic-sim \
     gz-harmonic rapidjson-dev
 
 python3 -m venv mav
-mav/bin/pip install 'numpy<2' pymavlink==2.4.50 MAVProxy==1.8.71
+mav/bin/pip install future==1.0.0 'numpy<2' pymavlink==2.4.50 MAVProxy==1.8.71
 fetch https://firmware.ardupilot.org/Rover/stable-4.7.3/SITL_x86_64_linux_gnu/ardurover \
     ardurover dd30abdc809bc37fcf4f7319afe44f7b1e4ccb6019193e1914fcf9bd72d19ebc
 chmod +x ardurover

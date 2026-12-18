@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="wheel_axis" value="${pi/2} 0 0"/>
+  <xacro:property name="deck_height" value="0.20"/>
+
+  <xacro:macro name="wheel" params="name x side">
+    <joint name="${name}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_wheel"/>
+      <origin xyz="${x} ${side*0.20} -0.045"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="3" velocity="24"/>
+      <dynamics damping="0.005"/>
+    </joint>
+    <link name="${name}_wheel">
+      <xacro:solid_drum m="0.45" r="0.09" h="0.068" xyz="0 0 0" rpy="${wheel_axis}" color="rubber"/>
+      <xacro:drum xyz="0 ${0.034*side} 0" r="0.059" h="0.006" rpy="${wheel_axis}" color="steel"/>
+      <xacro:drum xyz="0 ${0.038*side} 0" r="0.047" h="0.004" rpy="${wheel_axis}" color="graphite"/>
+      <xacro:drum xyz="0 ${0.042*side} 0" r="0.021" h="0.008" rpy="${wheel_axis}" color="orange"/>
+      <xacro:box xyz="0 ${0.041*side} 0.036" size="0.012 0.003 0.024" color="ivory"/>
+    </link>
+    <gazebo reference="${name}_wheel">
+      <mu1>0.82</mu1><mu2>0.82</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:macro name="rover">
+    <!-- A massless coordinate frame keeps inertia off the root of the KDL tree. -->
+    <link name="base_footprint"/>
+    <joint name="chassis_joint" type="fixed">
+      <parent link="base_footprint"/><child link="base_link"/>
+      <origin xyz="0 0 ${deck_height-0.065}"/>
+    </joint>
+    <link name="base_link">
+      <xacro:solid_box m="11" xyz="0 0 0" x="0.54" y="0.32" z="0.13" color="graphite"/>
+      <xacro:box xyz="0 0 0.052" size="0.542 0.322 0.022" color="steel"/>
+      <xacro:box xyz="0.27 0 0.016" size="0.008 0.26 0.026" color="cyan"/>
+      <xacro:box xyz="-0.27 0 0.016" size="0.008 0.26 0.026" color="orange"/>
+      <xacro:box xyz="0 0.161 0.022" size="0.52 0.004 0.012" color="orange"/>
+      <xacro:box xyz="0 -0.161 0.022" size="0.52 0.004 0.012" color="orange"/>
+    </link>
+    <xacro:wheel name="front_left"  x="0.20" side="1"/>
+    <xacro:wheel name="mid_left"    x="0" side="1"/>
+    <xacro:wheel name="rear_left"   x="-0.20" side="1"/>
+    <xacro:wheel name="front_right" x="0.20" side="-1"/>
+    <xacro:wheel name="mid_right"   x="0" side="-1"/>
+    <xacro:wheel name="rear_right"  x="-0.20" side="-1"/>
+    <gazebo reference="base_link">
+      <sensor type="imu" name="imu_sensor">
+        <always_on>true</always_on><update_rate>1000</update_rate>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

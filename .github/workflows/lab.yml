@@ -3,24 +3,45 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - tools/install.sh
+      - 'src/**'
+      - 'tools/**'
+      - '*.sh'
+      - '*.parm'
       - .github/workflows/lab.yml
 permissions:
   contents: read
 jobs:
   simulation:
     runs-on: ubuntu-22.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Install Humble, Harmonic, ArduPilotPlugin and MAVProxy
-        run: ./tools/install.sh
-      - name: Verify runtime
+        run: |
+          ./tools/install.sh
+          sudo apt-get install -y --no-install-recommends xvfb xauth ffmpeg libgl1-mesa-dri
+      - name: Build and test workspace
         run: |
           source /opt/ros/humble/setup.bash
-          ros2 pkg executables ros_gz_bridge
-          ros2 pkg executables ros_gz_sim
-          gz sim --versions
-          ldd .deps/plugin/libArduPilotPlugin.so
+          colcon build
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose
+          mkdir -p run
+          xacro src/mobile_manipulator/urdf/robot.urdf.xacro > run/robot.urdf
+          gz sdf -p run/robot.urdf > run/robot.sdf
+      - name: Exercise both controls with RViz on a virtual display
+        run: timeout -k 10 230 xvfb-run -a -s "-screen 0 1280x800x24" ./tools/record.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab
+          path: |
+            run/*.mp4
+            run/*.csv
+            run/*.log
+            run/*.sdf
+            run/sitl/rover.log
+            run/sitl/mav.tlog
+          retention-days: 7

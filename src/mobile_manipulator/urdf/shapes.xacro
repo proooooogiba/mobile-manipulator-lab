@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="graphite"><color rgba="0.10 0.15 0.21 1"/></material>
+  <material name="rubber"><color rgba="0.052 0.067 0.095 1"/></material>
+  <material name="steel"><color rgba="0.50 0.62 0.71 1"/></material>
+  <material name="ivory"><color rgba="0.90 0.94 0.96 1"/></material>
+  <material name="orange"><color rgba="1 0.36 0.04 1"/></material>
+  <material name="cyan"><color rgba="0.04 0.77 0.81 1"/></material>
+
+  <xacro:macro name="box" params="xyz size color rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><box size="${size}"/></geometry>
+      <material name="${color}"/>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="drum" params="xyz r h color rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><cylinder radius="${r}" length="${h}"/></geometry>
+      <material name="${color}"/>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="solid_box" params="m x y z xyz color">
+    <xacro:box xyz="${xyz}" size="${x} ${y} ${z}" color="${color}"/>
+    <collision>
+      <origin xyz="${xyz}"/>
+      <geometry><box size="${x} ${y} ${z}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="${xyz}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}"
+               izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="solid_drum" params="m xyz r h color rpy:='0 0 0'">
+    <xacro:drum xyz="${xyz}" rpy="${rpy}" r="${r}" h="${h}" color="${color}"/>
+    <collision>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><cylinder radius="${r}" length="${h}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${m}"/>
+      <xacro:property name="transverse" value="${m*(3*r*r+h*h)/12}"/>
+      <inertia ixx="${transverse}" iyy="${transverse}" izz="${m*r*r/2}"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+</robot>

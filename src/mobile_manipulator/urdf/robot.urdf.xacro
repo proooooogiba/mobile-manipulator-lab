@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot name="wildthumper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="shapes.xacro"/>
+  <xacro:include filename="rover.xacro"/>
+  <xacro:include filename="arm.xacro"/>
+  <xacro:rover/>
+  <xacro:arm/>
+
+  <xacro:macro name="motor" params="wheel channel">
+    <control channel="${channel}">
+      <jointName>${wheel}_wheel_joint</jointName>
+      <type>VELOCITY</type><useForce>1</useForce>
+      <servo_min>1000</servo_min><servo_max>2000</servo_max>
+      <offset>-0.5</offset><multiplier>32</multiplier>
+      <p_gain>0.18</p_gain><i_gain>0.02</i_gain><d_gain>0</d_gain>
+      <i_min>-0.10</i_min><i_max>0.10</i_max>
+      <cmd_min>-1.2</cmd_min><cmd_max>1.2</cmd_max>
+    </control>
+  </xacro:macro>
+  <gazebo>
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr><fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>10</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+      <imuName>imu_sensor</imuName>
+      <xacro:motor wheel="front_left"  channel="0"/>
+      <xacro:motor wheel="mid_left"    channel="0"/>
+      <xacro:motor wheel="rear_left"   channel="0"/>
+      <xacro:motor wheel="front_right" channel="2"/>
+      <xacro:motor wheel="mid_right"   channel="2"/>
+      <xacro:motor wheel="rear_right"  channel="2"/>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>front_left_wheel_joint</joint_name>
+      <joint_name>mid_left_wheel_joint</joint_name>
+      <joint_name>rear_left_wheel_joint</joint_name>
+      <joint_name>front_right_wheel_joint</joint_name>
+      <joint_name>mid_right_wheel_joint</joint_name>
+      <joint_name>rear_right_wheel_joint</joint_name>
+      <joint_name>waist</joint_name><joint_name>shoulder</joint_name><joint_name>elbow</joint_name>
+      <joint_name>wrist_roll</joint_name><joint_name>wrist_pitch</joint_name><joint_name>tool_roll</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>odom</odom_frame><robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/odom</odom_topic><tf_topic>/tf</tf_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+</robot>
