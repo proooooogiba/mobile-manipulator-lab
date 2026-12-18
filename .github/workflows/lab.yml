@@ -1,0 +1,26 @@
+name: Gazebo and Rover SITL
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/install.sh
+      - .github/workflows/lab.yml
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Humble, Harmonic, ArduPilotPlugin and MAVProxy
+        run: ./tools/install.sh
+      - name: Verify runtime
+        run: |
+          source /opt/ros/humble/setup.bash
+          ros2 pkg executables ros_gz_bridge
+          ros2 pkg executables ros_gz_sim
+          gz sim --versions
+          ldd .deps/plugin/libArduPilotPlugin.so
