@@ -10,7 +10,7 @@ Panels:
 Visualization Manager:
   Class: ""
   Global Options:
-    Background Color: 28; 39; 53
+    Background Color: 38; 55; 74
     Fixed Frame: odom
     Frame Rate: 30
   Displays:
@@ -69,7 +69,7 @@ Visualization Manager:
       Target Frame: base_footprint
       Distance: 1.96
       Pitch: 0.39
-      Yaw: 4.29
+      Yaw: 4.5
       Focal Point:
         X: 0.05
         Y: 0

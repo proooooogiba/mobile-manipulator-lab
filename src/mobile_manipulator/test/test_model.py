@@ -1,13 +1,13 @@
+import subprocess
 import sys
 from itertools import combinations, product
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import numpy as np
-import xacro
 
 SHARE = Path(__file__).resolve().parents[1]
-ROBOT = ET.fromstring(xacro.process_file(str(SHARE / "urdf/robot.urdf.xacro")).toxml())
+ROBOT = ET.fromstring(subprocess.check_output(["xacro", SHARE / "urdf/robot.urdf.xacro"]))
 
 
 sys.path.insert(0, str(SHARE / "scripts"))

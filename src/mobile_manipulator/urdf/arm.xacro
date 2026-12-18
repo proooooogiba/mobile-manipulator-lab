@@ -75,7 +75,7 @@
     <xacro:axis_joint name="tool_roll" parent="flange" child="tool"
       xyz="0.065 0 0" axis="1 0 0" lower="-3.0" upper="3.0" effort="3"/>
     <link name="tool">
-      <xacro:box size="0.026 0.083 0.032" xyz="0.013 0 0" color="graphite"/>
+      <xacro:box size="0.026 0.083 0.032" xyz="0.013 0 0" color="cyan"/>
       <collision>
         <origin xyz="0.013 0 0"/><geometry><box size="0.026 0.083 0.032"/></geometry>
       </collision>

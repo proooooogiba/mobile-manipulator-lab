@@ -132,30 +132,41 @@ def drive(node, script):
         cli = pexpect.spawn(script, encoding="utf-8", codec_errors="replace", timeout=45)
         cli.logfile_read = log
         cli.delaybeforesend = 0.008
+        stopped = False
         try:
             cli.expect("ArduPilot Ready")
-            cli.expect("EKF3 IMU0 origin set")
+            cli.sendline("set flushlogs true")
             cli.sendline("mode MANUAL")
-            cli.expect(r"Mode MANUAL|MANUAL>")
+            cli.expect("DO_SET_MODE: ACCEPTED")
             cli.sendline("rc 1 1500")
             cli.sendline("rc 3 1500")
-            for _ in range(15):
-                cli.sendline("arm throttle")
-                if cli.expect([r"\bARMED\b", pexpect.TIMEOUT], timeout=3) == 0:
+            cli.expect("EKF3 IMU0 origin set", timeout=75)
+            # MAV_SYS_STATUS_PREARM_CHECK becomes healthy after the IMUs agree.
+            for _ in range(30):
+                cli.sendline("status SYS_STATUS")
+                cli.expect(r"onboard_control_sensors_health\s*:\s*(\d+)", timeout=5)
+                if int(cli.match.group(1)) & (1 << 28):
                     break
+                time.sleep(1)
             else:
-                raise RuntimeError("SITL не подтвердил ARM. См. run/console.log")
+                raise RuntimeError("SITL не прошёл проверки. См. run/console.log")
+            cli.sendline("param show ARMING_SKIPCHK")
+            cli.sendline("arm throttle")
+            cli.expect(r"\bARMED\b", timeout=12)
             node.get_logger().info("MAVProxy → MANUAL, ARMED. Запускаю траекторию ROS 2.")
             node.wait_ready()
             node.move(cli, writer)
             cli.sendline("disarm")
             cli.expect("DISARMED", timeout=10)
+            stopped = True
         finally:
             if cli.isalive():
-                cli.sendline("rc 3 1500")
-                cli.sendline("rc 1 1500")
-                cli.sendline("disarm")
-                cli.sendcontrol("c")
+                if not stopped:
+                    cli.sendline("rc 3 1500")
+                    cli.sendline("rc 1 1500")
+                    cli.sendline("disarm")
+                time.sleep(0.5)
+                cli.sendeof()
                 cli.expect([pexpect.EOF, pexpect.TIMEOUT], timeout=4)
                 cli.close(force=True)
 

@@ -21,7 +21,7 @@ jobs:
       - name: Install Humble, Harmonic, ArduPilotPlugin and MAVProxy
         run: |
           ./tools/install.sh
-          sudo apt-get install -y --no-install-recommends xvfb xauth ffmpeg libgl1-mesa-dri
+          sudo apt-get install -y --no-install-recommends xvfb xauth ffmpeg libgl1-mesa-dri python3-pil fonts-dejavu-core
       - name: Build and test workspace
         run: |
           source /opt/ros/humble/setup.bash
@@ -33,6 +33,10 @@ jobs:
           gz sdf -p run/robot.urdf > run/robot.sdf
       - name: Exercise both controls with RViz on a virtual display
         run: timeout -k 10 230 xvfb-run -a -s "-screen 0 1280x800x24" ./tools/record.sh
+      - name: Verify actual RC inputs and arming state in the Rover flight log
+        run: .deps/mav/bin/python tools/check_mavlink.py
+      - name: Combine RViz capture with time-aligned telemetry
+        run: python3 tools/render_demo.py run run/demo.mp4
       - uses: actions/upload-artifact@v6
         if: always()
         with:

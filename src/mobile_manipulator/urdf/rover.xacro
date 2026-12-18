@@ -13,11 +13,16 @@
       <dynamics damping="0.005"/>
     </joint>
     <link name="${name}_wheel">
-      <xacro:solid_drum m="0.45" r="0.09" h="0.068" xyz="0 0 0" rpy="${wheel_axis}" color="rubber"/>
-      <xacro:drum xyz="0 ${0.034*side} 0" r="0.059" h="0.006" rpy="${wheel_axis}" color="steel"/>
-      <xacro:drum xyz="0 ${0.038*side} 0" r="0.047" h="0.004" rpy="${wheel_axis}" color="graphite"/>
-      <xacro:drum xyz="0 ${0.042*side} 0" r="0.021" h="0.008" rpy="${wheel_axis}" color="orange"/>
-      <xacro:box xyz="0 ${0.041*side} 0.036" size="0.012 0.003 0.024" color="ivory"/>
+      <xacro:solid_drum m="0.40" r="0.09" h="0.068" xyz="0 0 0" rpy="${wheel_axis}" color="rubber"/>
+    </link>
+    <joint name="${name}_hub_joint" type="fixed">
+      <parent link="${name}_wheel"/><child link="${name}_hub"/>
+      <origin xyz="0 ${0.038*side} 0"/>
+    </joint>
+    <link name="${name}_hub">
+      <xacro:solid_drum m="0.05" r="0.043" h="0.008" xyz="0 0 0" rpy="${wheel_axis}" color="steel"/>
+      <xacro:drum xyz="0 ${0.006*side} 0" r="0.021" h="0.008" rpy="${wheel_axis}" color="orange"/>
+      <xacro:box xyz="0 0 0.054" size="0.012 0.006 0.03" color="ivory"/>
     </link>
     <gazebo reference="${name}_wheel">
       <mu1>0.82</mu1><mu2>0.82</mu2>
