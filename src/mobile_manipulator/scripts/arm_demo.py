@@ -167,8 +167,13 @@ def drive(node, script):
                     cli.sendline("disarm")
                 time.sleep(0.5)
                 cli.sendeof()
-                cli.expect([pexpect.EOF, pexpect.TIMEOUT], timeout=4)
+                result = cli.expect([pexpect.EOF, pexpect.TIMEOUT], timeout=6)
                 cli.close(force=True)
+                # MAVProxy 1.8.71 returns 1 even on normal EOF.
+                if stopped and (
+                    result or cli.exitstatus not in (0, 1) or "Traceback" in cli.before
+                ):
+                    raise RuntimeError("Ошибка закрытия MAVProxy. См. run/console.log")
 
 
 def main():

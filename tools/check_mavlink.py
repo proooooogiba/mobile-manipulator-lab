@@ -16,12 +16,15 @@ def verify(folder):
     actual = set()
     params = {}
     armed = []
+    disarmed = False
     log = mavutil.mavlink_connection(str(folder / "sitl/mav.tlog"))
     while (msg := log.recv_match(type=["PARAM_VALUE", "HEARTBEAT", "RC_CHANNELS"])) is not None:
         if msg.get_srcSystem() != 1:
             continue
         if msg.get_type() == "PARAM_VALUE":
             params[msg.param_id] = msg.param_value
+        elif msg.get_type() == "HEARTBEAT" and msg._timestamp > end:
+            disarmed = not bool(msg.base_mode & mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
         elif start <= msg._timestamp <= end:
             if msg.get_type() == "RC_CHANNELS":
                 actual.add((msg.chan1_raw, msg.chan3_raw))
@@ -36,6 +39,8 @@ def verify(folder):
             raise ValueError(f"{key} = {params.get(key)}, ожидалось {value}")
     if not armed or not all(armed):
         raise ValueError("Нет подтверждения MANUAL и ARMED на протяжении движения")
+    if not disarmed:
+        raise ValueError("В журнале нет подтверждения DISARMED после остановки")
     if expected - actual:
         raise ValueError(f"В RC_CHANNELS нет команд {expected - actual}")
     print("Rover SITL подтвердил MANUAL, ARMED, ARMING_SKIPCHK=0 и все пары RC1/RC3")
