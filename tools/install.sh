@@ -31,7 +31,7 @@ sudo apt-get --no-remove --no-install-recommends -o Acquire::Retries=4 install -
     build-essential cmake git python3-venv python3-colcon-common-extensions python3-pexpect \
     python3-pytest python3-numpy ros-humble-ros-base ros-humble-xacro ros-humble-rviz2 \
     ros-humble-robot-state-publisher ros-humble-ros-gzharmonic-bridge ros-humble-ros-gzharmonic-sim \
-    gz-harmonic rapidjson-dev libopencv-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+    gz-harmonic rapidjson-dev
 
 python3 -m venv mav
 mav/bin/pip install 'numpy<2' pymavlink==2.4.50 MAVProxy==1.8.71
@@ -43,7 +43,8 @@ rev=f116b03552d05c8d0b0bed5ed67033a1183121d1
 git init -q ardupilot_gazebo
 git -C ardupilot_gazebo fetch -q --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git "$rev"
 git -C ardupilot_gazebo checkout -q --detach "$rev"
+cp ../tools/rover.cmake ardupilot_gazebo/CMakeLists.txt
 GZ_VERSION=harmonic cmake -S ardupilot_gazebo -B plugin -DCMAKE_BUILD_TYPE=Release
 cmake --build plugin --target ArduPilotPlugin -j 2
-./ardurover --version
+./ardurover --help
 mav/bin/mavproxy.py --version
